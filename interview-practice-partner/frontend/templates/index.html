@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Practice Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .mode-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .mode-btn.active {
+            background: white;
+            color: #f5576c;
+        }
+
+        .content {
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .role-selection {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .role-selection h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .role-card {
+            padding: 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .role-card:hover, .role-card.selected {
+            border-color: #f5576c;
+            background: #fff5f7;
+            transform: translateY(-5px);
+        }
+
+        .role-card h3 {
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .role-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .interview-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+        }
+
+        .interview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .interview-info h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .interview-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .question-counter {
+            background: #f5576c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .question-area {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .question-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #f5576c;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .answer-area {
+            margin-bottom: 20px;
+        }
+
+        .answer-area textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        .answer-area textarea:focus {
+            outline: none;
+            border-color: #f5576c;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .voice-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .voice-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .voice-btn.recording {
+            background: #ff4444;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .btn-secondary {
+            padding: 12px 25px;
+            border: 2px solid #f5576c;
+            background: white;
+            color: #f5576c;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .feedback-area {
+            padding: 30px;
+        }
+
+        .feedback-area h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .feedback-content {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .rating-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .rating-item {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .rating-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .rating-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #f5576c;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .transcript-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .transcript-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .qa-pair {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .qa-question {
+            font-weight: 600;
+            color: #f5576c;
+            margin-bottom: 8px;
+        }
+
+        .qa-answer {
+            color: #333;
+            padding-left: 15px;
+            border-left: 3px solid #f5576c;
+        }
+
+        .timer {
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Interview Practice Partner</h1>
+            <p>Practice interviews with AI-powered realistic simulations</p>
+            <div class="mode-toggle">
+                <button class="mode-btn active" onclick="switchMode('chat')">💬 Chat Mode</button>
+                <button class="mode-btn" onclick="switchMode('voice')">🎤 Voice Mode</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="roleSelection" class="role-selection">
+                <h2>Select Interview Role</h2>
+                <div class="roles-grid" id="rolesGrid">
+                    <!-- Roles will be loaded here -->
+                </div>
+
+                <div class="form-group">
+                    <label>Your Name (Optional)</label>
+                    <input type="text" id="candidateName" placeholder="Enter your name">
+                </div>
+
+                <button class="btn-primary" id="startInterviewBtn" onclick="startInterview()">
+                    Start Interview
+                </button>
+            </div>
+
+            <div id="interviewArea" class="interview-area hidden">
+                <div class="interview-header">
+                    <div class="interview-info">
+                        <h2 id="interviewRole">Software Engineer Interview</h2>
+                        <p id="candidateInfo">Candidate: John Doe</p>
+                        <span class="timer" id="timer">Time: 0:00</span>
+                    </div>
+                    <div class="question-counter" id="questionCounter">Question 1/5</div>
+                </div>
+
+                <div class="question-area">
+                    <div class="question-label">INTERVIEWER ASKS:</div>
+                    <div class="question-text" id="questionText"></div>
+                </div>
+
+                <div class="answer-area">
+                    <textarea id="answerInput" placeholder="Type your answer here... or use voice mode"></textarea>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🎤</button>
+                    <button class="btn-primary" onclick="submitAnswer()">Submit Answer</button>
+                    <button class="btn-secondary" onclick="endInterview()">End Interview</button>
+                </div>
+            </div>
+
+            <div id="feedbackArea" class="feedback-area hidden">
+                <h2>📊 Interview Feedback</h2>
+                <div class="feedback-content" id="feedbackContent"></div>
+
+                <div class="transcript-section">
+                    <h3>Interview Transcript</h3>
+                    <div id="transcriptContent"></div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-primary" onclick="resetInterview()">Start New Interview</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/app.js"></script>
+</body>
+</html>
